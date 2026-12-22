@@ -98,6 +98,14 @@ corrupted, gone.
 | Move the monitor's tap from Node 1's terminal to Node 2's | ~1 min | No change, still only `037` | Listener-side connection |
 | Replace both bus wires | ~2 min | Both IDs return | — |
 
+That serial output was captured with the first version of the node sketch,
+which printed `sent` on every loop without checking the result of the send. The
+current `firmware/node/node.ino` checks it, so a node whose frames are never
+ACKed is expected to print `Node 1: sent` only until the MCP2515's three
+transmit buffers fill, and `Node 1: send failed, error 2` after that. Either
+output shows the same thing: the sketch is alive and looping, so power,
+firmware and upload are not the problem.
+
 The second test returned **no change**, which felt like a dead end and wasn't:
 it eliminated the entire listener-side hypothesis and proved Node 1's frames
 weren't reaching the bus at all, making the monitor's position irrelevant.
